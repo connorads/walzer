@@ -79,10 +79,9 @@ The Walzer editor decodes songs from the URL hash (always compiled inside a zero
 
 - **Playable editor link:** `https://dominikscholz.github.io/walzer/#z=<payload>`
 
-Three hash formats are accepted:
+Two hash formats are accepted:
 
 - `#z=<base64url>`: deflate-raw compressed UTF-8 (shortest; use when you have a shell).
-- `#b64=<base64url>`: raw UTF-8 base64url.
 - `#code=<uri-encoded>`: plain `encodeURIComponent(source)` (use in chat harnesses without a shell).
 
 Encode a file into `#z=` with Node.js or Python:

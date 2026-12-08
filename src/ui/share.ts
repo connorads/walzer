@@ -1,21 +1,20 @@
 // Encodes and decodes Walzer source code in URL hashes so a song can be shared or linked
 // from any chat or document without a server.
 //
-// Three hash prefixes are accepted on read:
+// Two hash prefixes are accepted on read:
 //   #z=<base64url>   deflate-raw compressed UTF-8 (produced by encodeShareHash)
-//   #b64=<base64url> raw UTF-8 encoded as base64url (convenient for shell one-liners)
 //   #code=<text>     percent-encoded UTF-8 (writable without encoding tools)
 
 /** Largest decoded source accepted from a URL hash (bytes). */
 export const MAX_SHARE_BYTES = 64 * 1024;
 
-const HASH_PATTERN = /^#?(z|b64|code)=([\s\S]+)$/;
+const HASH_PATTERN = /^#?(z|code)=([\s\S]+)$/;
 const BASE64URL_PATTERN = /^[A-Za-z0-9_-]+={0,2}$/;
 
 const encoder = new TextEncoder();
 const decoder = new TextDecoder("utf-8", { fatal: true });
 
-/** True when `hash` carries a shared composition (`#z=`, `#b64=` or `#code=`). */
+/** True when `hash` carries a shared composition (`#z=` or `#code=`). */
 export function hasShareHash(hash: string): boolean {
   return HASH_PATTERN.test(hash);
 }
@@ -31,7 +30,7 @@ export async function encodeShareHash(source: string): Promise<string> {
 
 /**
  * Decodes a shared composition from `hash`. Returns `undefined` when the hash does not
- * carry one, and throws when a `#z=`, `#b64=` or `#code=` payload is malformed or oversized.
+ * carry one, and throws when a `#z=` or `#code=` payload is malformed or oversized.
  */
 export async function decodeShareHash(
   hash: string,
@@ -51,11 +50,6 @@ export async function decodeShareHash(
     return text;
   }
   const raw = fromBase64Url(payload!);
-  if (kind === "b64") {
-    if (raw.byteLength > MAX_SHARE_BYTES)
-      throw new Error("Share link composition is too large.");
-    return decodeUtf8(raw);
-  }
   const inflated = await decompressRaw(raw, MAX_SHARE_BYTES);
   return decodeUtf8(inflated);
 }

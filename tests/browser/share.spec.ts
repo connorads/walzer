@@ -10,7 +10,7 @@ song({ title: "Link Groove", bars: 2 });
 
 test.beforeEach(({ page }) => meterAudio(page));
 
-test("editor loads #z=, #b64= and #code= hashes and Share copies a working link", async ({
+test("editor loads #z= and #code= hashes and Share copies a working link", async ({
   page,
 }) => {
   const errors: string[] = [];
@@ -32,13 +32,6 @@ test("editor loads #z=, #b64= and #code= hashes and Share copies a working link"
   await page.goto(`./#code=${encodeURIComponent(codeSong)}`);
   await expect(page.locator("#compile-state")).toHaveText("compiles");
   await expect(page.locator("#title")).toHaveText("Plain Code");
-
-  // #b64= works from raw base64url.
-  const b64Song = `setcpm(100 / 4);\nlead: note("c4 e4").s("keys");\nsong({ title: "Base64 Tune", bars: 1 });`;
-  const b64 = Buffer.from(b64Song, "utf8").toString("base64url");
-  await page.goto(`./#b64=${b64}`);
-  await expect(page.locator("#compile-state")).toHaveText("compiles");
-  await expect(page.locator("#title")).toHaveText("Base64 Tune");
 
   // Share encodes current edits into #z= and reloads the exact code.
   await open(page);

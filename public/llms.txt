@@ -7,7 +7,7 @@
 - Full composition guide and playable link instructions: `skill.md` (source: `skills/walzer/SKILL.md` in https://github.com/DominikScholz/walzer)
 - Complete language reference: https://github.com/DominikScholz/walzer/blob/main/docs/API.md
 - Browser editor: https://dominikscholz.github.io/walzer/
-- npm package (ESM + WASM): `walzerjs` (`https://cdn.jsdelivr.net/npm/walzerjs@0.1.0/dist-lib/index.js`)
+- npm package (ESM + WASM): `walzerjs` (`https://cdn.jsdelivr.net/npm/walzerjs/dist-lib/index.js`)
 
 ## Quick Start for Chat Agents
 
@@ -26,7 +26,7 @@ song({ title: "Four Bars", bars: 4 });
 Return a one-click playable URL (compiled inside a zero-network sandbox in the browser):
 
 - Playable editor link: `https://dominikscholz.github.io/walzer/#z=<deflate-raw-base64url>`
-- Also accepted: `#b64=<utf8-base64url>` and `#code=<encodeURIComponent(source)>` (use `#code=` when you have no shell to compress or base64-encode).
+- Also accepted: `#code=<encodeURIComponent(source)>` (use `#code=` when you have no shell to compress).
 
 ## Bundled Verified-Licence Sounds
 

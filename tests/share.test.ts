@@ -17,17 +17,16 @@ song({ title: "Midnight terrace", bars: 4 });
 
 test("encodes and decodes a compressed #z= link with Unicode", async () => {
   const hash = await encodeShareHash(sample);
-  const b64Hash = `#b64=${Buffer.from(sample, "utf8").toString("base64url")}`;
+  const rawBase64Length = Buffer.from(sample, "utf8").toString(
+    "base64url",
+  ).length;
   assert.match(hash, /^#z=[A-Za-z0-9_-]+$/);
   assert.ok(hasShareHash(hash));
-  assert.ok(hash.length < b64Hash.length);
+  assert.ok(hash.length < rawBase64Length);
   assert.equal(await decodeShareHash(hash), sample);
 });
 
-test("decodes #b64= base64url and #code= percent-encoded payloads", async () => {
-  const b64 = Buffer.from(sample, "utf8").toString("base64url");
-  assert.equal(await decodeShareHash(`#b64=${b64}`), sample);
-
+test("decodes #code= percent-encoded payloads", async () => {
   const code = encodeURIComponent(sample);
   assert.equal(await decodeShareHash(`#code=${code}`), sample);
   assert.equal(await decodeShareHash(`code=${code}`), sample);
@@ -41,7 +40,7 @@ test("ignores empty or unrelated hashes", async () => {
 });
 
 test("rejects malformed payloads and oversized inputs", async () => {
-  await assert.rejects(() => decodeShareHash("#b64=not valid!"), /base64url/);
+  await assert.rejects(() => decodeShareHash("#z=not valid!"), /base64url/);
   await assert.rejects(() => decodeShareHash("#z=AAAA"), /decompressed/);
   await assert.rejects(() => decodeShareHash("#code=%E0%A4%A"), /URL encoding/);
 
